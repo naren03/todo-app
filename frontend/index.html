@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- ── Header ─────────────────────────────────────────────────── -->
+      <header class="app-header">
+        <h1>✅ <span>Todo</span>App</h1>
+      </header>
+
+      <!-- ── Stats Bar ──────────────────────────────────────────────── -->
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-total">–</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-pending">–</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-progress">–</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+        <div class="stat-card success">
+          <div class="stat-value" id="stat-completed">–</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card warning">
+          <div class="stat-value" id="stat-high">–</div>
+          <div class="stat-label">High Priority</div>
+        </div>
+        <div class="stat-card danger">
+          <div class="stat-value" id="stat-overdue">–</div>
+          <div class="stat-label">Overdue</div>
+        </div>
+      </div>
+
+      <!-- ── Create Form ────────────────────────────────────────────── -->
+      <div class="card">
+        <div class="card-title">➕ New Todo</div>
+        <form id="create-form" class="form-grid" autocomplete="off">
+          <div class="form-group">
+            <label for="new-title">Title *</label>
+            <input
+              id="new-title"
+              type="text"
+              placeholder="What needs to be done?"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="new-desc">Description</label>
+            <textarea id="new-desc" placeholder="Optional details…"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-priority">Priority</label>
+              <select id="new-priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="new-status">Status</label>
+              <select id="new-status">
+                <option value="pending" selected>Pending</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="new-due">Due Date</label>
+              <input id="new-due" type="date" />
+            </div>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Add Todo</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ── Filter Bar ─────────────────────────────────────────────── -->
+      <div class="filter-bar">
+        <div class="form-group">
+          <label for="filter-status">Filter by status</label>
+          <select id="filter-status">
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filter-priority">Filter by priority</label>
+          <select id="filter-priority">
+            <option value="">All priorities</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ── Todo List ──────────────────────────────────────────────── -->
+      <div id="todo-list" class="todo-list">
+        <div class="empty-state">
+          <div class="empty-icon">📋</div>
+          <p>Loading todos…</p>
+        </div>
+      </div>
+    </div>
+    <!-- /app-wrapper -->
+
+    <!-- ── Edit Modal ──────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="edit-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Edit Todo</h2>
+          <button class="modal-close" id="btn-modal-close" aria-label="Close">
+            &times;
+          </button>
+        </div>
+
+        <form id="edit-form" class="form-grid" autocomplete="off">
+          <div class="form-group">
+            <label for="edit-title">Title *</label>
+            <input id="edit-title" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-desc">Description</label>
+            <textarea id="edit-desc"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edit-priority">Priority</label>
+              <select id="edit-priority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-status">Status</label>
+              <select id="edit-status">
+                <option value="pending">Pending</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-due">Due Date</label>
+              <input id="edit-due" type="date" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" id="btn-edit-cancel">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── Toast container ──────────────────────────────────────────── -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
